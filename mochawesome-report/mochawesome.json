@@ -1,0 +1,325 @@
+{
+  "stats": {
+    "suites": 2,
+    "tests": 4,
+    "passes": 4,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-02-19T13:48:24.860Z",
+    "end": "2026-02-19T13:48:39.731Z",
+    "duration": 14871,
+    "testsRegistered": 4,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "6bb79b2b-3005-4ac6-a571-7a7e169eac60",
+      "title": "",
+      "fullFile": "",
+      "file": "",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "c5d66ca7-d395-4e18-a96d-5ae755d6d19d",
+          "title": "Saucedemo test - chrome",
+          "fullFile": "D:\\Rifqi\\Course QA\\2. Digital Skola\\SESI 10\\Assignment 10\\tests\\testSaucedemo.js",
+          "file": "\\tests\\testSaucedemo.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Saucedemo test - chrome\"",
+              "fullTitle": "Saucedemo test - chrome \"before all\" hook in \"Saucedemo test - chrome\"",
+              "timedOut": false,
+              "duration": 2018,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (browser === \"chrome\") {\n    const options = new chrome.Options();\n    options.addArguments(\"--incognito\");\n    driver = await new Builder()\n        .forBrowser(browser)\n        .setChromeOptions(options)\n        .build();\n} else if (browser === \"firefox\") {\n    const options = new firefox.Options();\n    options.addArguments(\"--incognito\");\n    driver = await new Builder()\n        .forBrowser(browser)\n        .setFirefoxOptions(options)\n        .build();\n}",
+              "err": {},
+              "uuid": "d8ab1776-77f1-4882-a20c-c8643a8aba72",
+              "parentUUID": "c5d66ca7-d395-4e18-a96d-5ae755d6d19d",
+              "isHook": true,
+              "skipped": false
+            },
+            {
+              "title": "\"before each\" hook in \"Saucedemo test - chrome\"",
+              "fullTitle": "Saucedemo test - chrome \"before each\" hook in \"Saucedemo test - chrome\"",
+              "timedOut": false,
+              "duration": 382,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get(\"https://www.saucedemo.com\");\nconst title = await driver.getTitle();\nassert.strictEqual(title, \"Swag Labs\");\nlet inputUsername = await driver.findElement(\n    By.xpath('//*[@id=\"user-name\"]'),\n);\nlet inputPassword = await driver.findElement(\n    By.xpath('//*[@id=\"password\"]'),\n);\nlet btnLogin = await driver.findElement(\n    By.xpath('//*[@id=\"login-button\"]'),\n);\nawait inputUsername.sendKeys(\"standard_user\");\nawait inputPassword.sendKeys(\"secret_sauce\");\nawait btnLogin.click();",
+              "err": {},
+              "uuid": "f3b1da60-c87d-4e92-85ed-95f9d505c456",
+              "parentUUID": "c5d66ca7-d395-4e18-a96d-5ae755d6d19d",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Saucedemo test - chrome\"",
+              "fullTitle": "Saucedemo test - chrome \"after all\" hook in \"Saucedemo test - chrome\"",
+              "timedOut": false,
+              "duration": 67,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.quit();",
+              "err": {},
+              "uuid": "53fe8c3a-af5e-46d3-9916-1fe89a5b6e3b",
+              "parentUUID": "c5d66ca7-d395-4e18-a96d-5ae755d6d19d",
+              "isHook": true,
+              "skipped": false
+            },
+            {
+              "title": "\"after each\" hook in \"Saucedemo test - chrome\"",
+              "fullTitle": "Saucedemo test - chrome \"after each\" hook in \"Saucedemo test - chrome\"",
+              "timedOut": false,
+              "duration": 1014,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.sleep(1000);",
+              "err": {},
+              "uuid": "3b7ef111-1d1c-437c-852f-c899a1ba9db2",
+              "parentUUID": "c5d66ca7-d395-4e18-a96d-5ae755d6d19d",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Visit Saucedemo and Success Login",
+              "fullTitle": "Saucedemo test - chrome Visit Saucedemo and Success Login",
+              "timedOut": false,
+              "duration": 36,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "let textAppLogo = await driver.findElement(\n    By.xpath('//*[@id=\"header_container\"]/div[1]/div[2]/div'),\n);\nlet textLogo = await textAppLogo.getText();\nassert.strictEqual(textLogo, \"Swag Labs\");",
+              "err": {},
+              "uuid": "5b1e8adb-db04-4535-ae99-deca7e81697f",
+              "parentUUID": "c5d66ca7-d395-4e18-a96d-5ae755d6d19d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Visit Saucedemo and Sort Products Z to A, low to high, high to low",
+              "fullTitle": "Saucedemo test - chrome Visit Saucedemo and Sort Products Z to A, low to high, high to low",
+              "timedOut": false,
+              "duration": 185,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "let dropDownSort = await driver.findElement(\n    By.xpath(\"//select[@data-test='product-sort-container']\"),\n);\nlet optionza = await driver.findElement(\n    By.xpath('//option[text()=\"Name (Z to A)\"]'),\n);\nawait dropDownSort.click();\nawait optionza.click();\nlet textza = await driver.findElement(\n    By.xpath('//*[@id=\"item_3_title_link\"]/div'),\n);\nlet assertTextza = await textza.getText();\nassert.strictEqual(\n    assertTextza,\n    \"Test.allTheThings() T-Shirt (Red)\",\n);",
+              "err": {},
+              "uuid": "ecf3e39a-6219-4e66-adc2-b0f409a99b26",
+              "parentUUID": "c5d66ca7-d395-4e18-a96d-5ae755d6d19d",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "5b1e8adb-db04-4535-ae99-deca7e81697f",
+            "ecf3e39a-6219-4e66-adc2-b0f409a99b26"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 221,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 60000
+        },
+        {
+          "uuid": "91f1e786-ecfb-4d70-b141-521615ed262a",
+          "title": "Saucedemo test - firefox",
+          "fullFile": "D:\\Rifqi\\Course QA\\2. Digital Skola\\SESI 10\\Assignment 10\\tests\\testSaucedemo.js",
+          "file": "\\tests\\testSaucedemo.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Saucedemo test - firefox\"",
+              "fullTitle": "Saucedemo test - firefox \"before all\" hook in \"Saucedemo test - firefox\"",
+              "timedOut": false,
+              "duration": 3625,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (browser === \"chrome\") {\n    const options = new chrome.Options();\n    options.addArguments(\"--incognito\");\n    driver = await new Builder()\n        .forBrowser(browser)\n        .setChromeOptions(options)\n        .build();\n} else if (browser === \"firefox\") {\n    const options = new firefox.Options();\n    options.addArguments(\"--incognito\");\n    driver = await new Builder()\n        .forBrowser(browser)\n        .setFirefoxOptions(options)\n        .build();\n}",
+              "err": {},
+              "uuid": "f16d100e-e723-420c-a248-fc74bb198aca",
+              "parentUUID": "91f1e786-ecfb-4d70-b141-521615ed262a",
+              "isHook": true,
+              "skipped": false
+            },
+            {
+              "title": "\"before each\" hook in \"Saucedemo test - firefox\"",
+              "fullTitle": "Saucedemo test - firefox \"before each\" hook in \"Saucedemo test - firefox\"",
+              "timedOut": false,
+              "duration": 357,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get(\"https://www.saucedemo.com\");\nconst title = await driver.getTitle();\nassert.strictEqual(title, \"Swag Labs\");\nlet inputUsername = await driver.findElement(\n    By.xpath('//*[@id=\"user-name\"]'),\n);\nlet inputPassword = await driver.findElement(\n    By.xpath('//*[@id=\"password\"]'),\n);\nlet btnLogin = await driver.findElement(\n    By.xpath('//*[@id=\"login-button\"]'),\n);\nawait inputUsername.sendKeys(\"standard_user\");\nawait inputPassword.sendKeys(\"secret_sauce\");\nawait btnLogin.click();",
+              "err": {},
+              "uuid": "0745dca1-cb17-49d1-a277-4d057479c197",
+              "parentUUID": "91f1e786-ecfb-4d70-b141-521615ed262a",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Saucedemo test - firefox\"",
+              "fullTitle": "Saucedemo test - firefox \"after all\" hook in \"Saucedemo test - firefox\"",
+              "timedOut": false,
+              "duration": 1106,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.quit();",
+              "err": {},
+              "uuid": "70ccac8b-d2fa-4063-aa1f-5674c7d25202",
+              "parentUUID": "91f1e786-ecfb-4d70-b141-521615ed262a",
+              "isHook": true,
+              "skipped": false
+            },
+            {
+              "title": "\"after each\" hook in \"Saucedemo test - firefox\"",
+              "fullTitle": "Saucedemo test - firefox \"after each\" hook in \"Saucedemo test - firefox\"",
+              "timedOut": false,
+              "duration": 1011,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.sleep(1000);",
+              "err": {},
+              "uuid": "2cbcee67-10b1-4a7e-b3fc-fc4f5d78b6d6",
+              "parentUUID": "91f1e786-ecfb-4d70-b141-521615ed262a",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Visit Saucedemo and Success Login",
+              "fullTitle": "Saucedemo test - firefox Visit Saucedemo and Success Login",
+              "timedOut": false,
+              "duration": 13,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "let textAppLogo = await driver.findElement(\n    By.xpath('//*[@id=\"header_container\"]/div[1]/div[2]/div'),\n);\nlet textLogo = await textAppLogo.getText();\nassert.strictEqual(textLogo, \"Swag Labs\");",
+              "err": {},
+              "uuid": "c2af7d4b-b5e5-4677-b01f-deb316599dbd",
+              "parentUUID": "91f1e786-ecfb-4d70-b141-521615ed262a",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Visit Saucedemo and Sort Products Z to A, low to high, high to low",
+              "fullTitle": "Saucedemo test - firefox Visit Saucedemo and Sort Products Z to A, low to high, high to low",
+              "timedOut": false,
+              "duration": 210,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "let dropDownSort = await driver.findElement(\n    By.xpath(\"//select[@data-test='product-sort-container']\"),\n);\nlet optionza = await driver.findElement(\n    By.xpath('//option[text()=\"Name (Z to A)\"]'),\n);\nawait dropDownSort.click();\nawait optionza.click();\nlet textza = await driver.findElement(\n    By.xpath('//*[@id=\"item_3_title_link\"]/div'),\n);\nlet assertTextza = await textza.getText();\nassert.strictEqual(\n    assertTextza,\n    \"Test.allTheThings() T-Shirt (Red)\",\n);",
+              "err": {},
+              "uuid": "72007cc2-9436-42df-a559-43f681e28b20",
+              "parentUUID": "91f1e786-ecfb-4d70-b141-521615ed262a",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "c2af7d4b-b5e5-4677-b01f-deb316599dbd",
+            "72007cc2-9436-42df-a559-43f681e28b20"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 223,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 60000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 60000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.7.5"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+    "name": "assignment_10",
+    "version": "1.0.0",
+    "description": "Tugas Sesi ke-10",
+    "scripts": {
+        "go": "mocha tests --recursive --timeout 60000",
+        "go-login": "mocha tests --grep Login --recursive --timeout 60000",
+        "go-parallel": "mocha tests --parallel --recursive --timeout 60000",
+        "go-report": "mocha tests --recursive --timeout 60000 --reporter mochawesome",
+        "go-report2": "mocha tests --recursive --timeout 60000 --reporter mocha-simple-html-reporter --reporter-options output=report.html"
+    },
+    "dependencies": {
+        "selenium-webdriver": "^4.40.0"
+    },
+    "devDependencies": {
+        "mocha": "^11.7.5",
+        "mochawesome": "^7.1.4",
+        "mocha-simple-html-reporter": "^2.0.0"
+    }
+}
